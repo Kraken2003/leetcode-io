@@ -1,0 +1,79 @@
+{
+  "name": "leetcode-browser-in-vscode",
+  "displayName": "LeetCode Browser",
+  "description": "Open LeetCode directly inside a VS Code editor tab using the integrated browser.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "keywords": [
+    "leetcode",
+    "dsa",
+    "browser",
+    "coding-interview",
+    "simple-browser"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "files": [
+    "dist/**/*.js",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "package.json"
+  ],
+  "activationEvents": [
+    "onCommand:leetcodeBrowser.openProblemset",
+    "onCommand:leetcodeBrowser.openHome"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "leetcodeBrowser.openProblemset",
+        "title": "LeetCode Browser: Open Problemset"
+      },
+      {
+        "command": "leetcodeBrowser.openHome",
+        "title": "LeetCode Browser: Open Home"
+      }
+    ],
+    "configuration": {
+      "title": "LeetCode Browser",
+      "properties": {
+        "leetcodeBrowser.autoEnableIntegratedBrowser": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically enable VS Code's integrated browser mode before opening LeetCode. This improves website compatibility for sign-in and coding flows."
+        },
+        "leetcodeBrowser.defaultUrl": {
+          "type": "string",
+          "default": "https://leetcode.com/problemset/",
+          "description": "Default LeetCode URL opened by this extension."
+        },
+        "leetcodeBrowser.openOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically open LeetCode in a browser tab when VS Code starts this extension."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "package": "node -r ./scripts/patch-os-cpus.cjs ./node_modules/@vscode/vsce/vsce package --allow-missing-repository",
+    "publish:vsce": "node -r ./scripts/patch-os-cpus.cjs ./node_modules/@vscode/vsce/vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.7.2",
+    "@vscode/vsce": "^3.2.2"
+  }
+}
